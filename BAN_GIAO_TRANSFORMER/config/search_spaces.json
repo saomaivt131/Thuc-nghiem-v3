@@ -1,0 +1,77 @@
+{
+  "FT-Transformer": {
+    "n_blocks": [
+      2,
+      3
+    ],
+    "d_block": [
+      96,
+      128,
+      192
+    ],
+    "attention_dropout": [
+      0.0,
+      0.1,
+      0.2
+    ],
+    "ffn_dropout": [
+      0.0,
+      0.1,
+      0.2
+    ],
+    "residual_dropout": [
+      0.0,
+      0.1
+    ],
+    "batch_size": [
+      128,
+      256
+    ],
+    "learning_rate": [
+      3e-05,
+      0.0005
+    ],
+    "weight_decay": [
+      1e-06,
+      0.001
+    ]
+  },
+  "T2G-Former": {
+    "n_layers": [
+      2,
+      3
+    ],
+    "d_token": [
+      64,
+      96,
+      128,
+      192
+    ],
+    "attention_dropout": [
+      0.0,
+      0.1,
+      0.2
+    ],
+    "ffn_dropout": [
+      0.0,
+      0.1,
+      0.2
+    ],
+    "batch_size": [
+      128,
+      256
+    ],
+    "learning_rate": [
+      3e-05,
+      0.0005
+    ],
+    "column_learning_rate": [
+      0.005,
+      0.02
+    ],
+    "weight_decay": [
+      1e-06,
+      0.001
+    ]
+  }
+}

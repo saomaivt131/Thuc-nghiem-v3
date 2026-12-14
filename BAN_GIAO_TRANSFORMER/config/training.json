@@ -1,0 +1,14 @@
+{
+  "dataset_version": "DS317-dataset-v2.1.0",
+  "cutoff_day_inclusive": 27,
+  "seed": 42,
+  "trial_budget_complete": 30,
+  "trial_attempt_cap": 40,
+  "tpe_startup_trials": 10,
+  "tie_threshold_macro_f1": 0.001,
+  "max_epochs": 100,
+  "min_epochs": 15,
+  "patience_epochs": 25,
+  "selection": "Within 0.001 of best Dev Macro-F1, then higher risk_recall_mean, then lower trial number",
+  "final_refit": "Train+Dev, fresh fit, winning trial best_epoch, seed 42"
+}

@@ -1,0 +1,102 @@
+{
+  "package": "BAN_GIAO_TRANSFORMER",
+  "official_hpo_executed": false,
+  "author_sources": {
+    "t2g-former": {
+      "repository": "jyansir/t2g-former",
+      "commit": "3ad093d7967b726b265606251ec267daa0756427",
+      "files": {
+        "bin/t2g_former.py": "69bd82f3f5a84478543a1818414bcd2b1b25d3519418b44f387512ce0441c219",
+        "run_t2g.py": "0f2dbc2133cf0b556068557ddeb89409b229283a5568593654c9d72352e2bc0a",
+        "lib/deep.py": "587f5c097a2d70689ac326ec34ca205a3056d80c912b64e230cc639ad1544640",
+        "configs/default/T2GFormer/cfg.json": "84000c19e69910da81958631945eb405cc411aebc3f90a1ae96e7fc8d4c3db46",
+        "LICENSE": "64bf656b294f236b834b09fc0df0b1db83b0a1c8afc9ab091e25c311fca70a35"
+      },
+      "inherited_vendor_ast_matches": true
+    },
+    "rtdl-revisiting-models": {
+      "repository": "yandex-research/rtdl-revisiting-models",
+      "commit": "e3ed46cac38568785289d8fa16b8cfa585bde27e",
+      "files": {
+        "package/rtdl_revisiting_models.py": "ca7cef3b44cd54b1aeb51f2cc733bef01fbfe3eff00b5c2bd28ca4b4db6b01b2",
+        "LICENSE": "bd39fcc730a79d256b14fcdccbfc8ac9f0c7fad4a2e8d01fc513def67980fe35"
+      },
+      "inherited_vendor_ast_matches": true
+    }
+  },
+  "architecture_ast_and_optimizer_tests": "PASS",
+  "environment": {
+    "python": "3.13",
+    "packages": {
+      "torch": "2.13.0",
+      "numpy": "2.4.3",
+      "pandas": "3.0.1",
+      "scipy": "1.17.1",
+      "scikit-learn": "1.8.0",
+      "imbalanced-learn": "0.14.1",
+      "joblib": "1.5.3",
+      "optuna": "4.8.0"
+    }
+  },
+  "pip_check": "No broken requirements found",
+  "smoke": {
+    "runner": "same experiment.py as official HPO/final",
+    "dev_cells": 36,
+    "trials_per_cell": 2,
+    "max_epochs": 2,
+    "test_cells": 36,
+    "rows_per_split": 72,
+    "smotenc_actual_synthesis": "PASS",
+    "saved_model_replay_from_git_clone": {
+      "dev": 36,
+      "test": 36
+    }
+  },
+  "cuda_smoke": {
+    "models": 2,
+    "feature": "F2_gomcum_phanvi",
+    "condition": "S2",
+    "replay": {
+      "dev": 2,
+      "test": 2
+    }
+  },
+  "full_data_pilot": {
+    "FT-Transformer": {
+      "train_rows": 11806,
+      "dev_rows": 6509,
+      "condition": "S2",
+      "feature": "F2_gomcum_phanvi",
+      "epochs": 1,
+      "resampled_counts": {
+        "Pass": 5491,
+        "Withdrawn": 5491,
+        "Fail": 5491,
+        "Distinction": 5491
+      },
+      "checkpoint_replay": true
+    },
+    "T2G-Former": {
+      "train_rows": 11806,
+      "dev_rows": 6509,
+      "condition": "S2",
+      "feature": "F2_gomcum_phanvi",
+      "epochs": 1,
+      "resampled_counts": {
+        "Pass": 5491,
+        "Withdrawn": 5491,
+        "Fail": 5491,
+        "Distinction": 5491
+      },
+      "checkpoint_replay": true
+    }
+  },
+  "clone_checks": {
+    "core.autocrlf_false": "PASS",
+    "core.autocrlf_true": "PASS",
+    "deliberate_CRLF_LF": "PASS"
+  },
+  "negative_validator_test": "PASS: reordered enrollments rejected despite consistent metrics/hash",
+  "original_BAN_GIAO_TRANS_modified": false,
+  "limitation": "Smoke/pilot validate the training and handoff; no official 30-trial results or performance claim."
+}

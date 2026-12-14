@@ -1,0 +1,20 @@
+{
+  "FT-Transformer": {
+    "repository": "https://github.com/yandex-research/rtdl-revisiting-models",
+    "package": "rtdl_revisiting_models==0.0.2",
+    "license": "Apache-2.0",
+    "commit": "e3ed46cac38568785289d8fa16b8cfa585bde27e"
+  },
+  "T2G-Former": {
+    "repository": "https://github.com/jyansir/t2g-former",
+    "commit": "3ad093d7967b726b265606251ec267daa0756427",
+    "source": "bin/t2g_former.py",
+    "license": "MIT"
+  },
+  "sha256": {
+    "vendor/ft/rtdl_revisiting_models.py": "ca7cef3b44cd54b1aeb51f2cc733bef01fbfe3eff00b5c2bd28ca4b4db6b01b2",
+    "vendor/t2g/t2g_former.py": "69bd82f3f5a84478543a1818414bcd2b1b25d3519418b44f387512ce0441c219",
+    "src/lib.py": "894885db00947ae60cd0c9966b95f0a353fe66df7e354341969fe04df77d25c2"
+  },
+  "hash_policy": "SHA-256 after CRLF-to-LF normalization for text source files"
+}

@@ -1,0 +1,13 @@
+{
+  "python": "3.13",
+  "packages": {
+    "torch": "2.13.0",
+    "numpy": "2.4.3",
+    "pandas": "3.0.1",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.8.0",
+    "imbalanced-learn": "0.14.1",
+    "joblib": "1.5.3",
+    "optuna": "4.8.0"
+  }
+}

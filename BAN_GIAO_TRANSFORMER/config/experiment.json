@@ -1,0 +1,35 @@
+{
+  "version": "DS317-transformer-v2-handoff-1",
+  "dataset_version": "DS317-dataset-v2.1.0",
+  "cutoff_day_inclusive": 27,
+  "models": [
+    "FT-Transformer",
+    "T2G-Former"
+  ],
+  "features": [
+    "F0",
+    "F1",
+    "F2_base",
+    "F2_gomcum",
+    "F2_phanvi",
+    "F2_gomcum_phanvi"
+  ],
+  "conditions": [
+    "S0",
+    "S1",
+    "S2"
+  ],
+  "labels": [
+    "Pass",
+    "Distinction",
+    "Fail",
+    "Withdrawn"
+  ],
+  "seed": 42,
+  "smoke_rows_per_split": 72,
+  "smoke_epochs": 2,
+  "hpo_complete_trials_target": 30,
+  "hpo_attempt_cap": 40,
+  "test_used_in_smoke": true,
+  "smoke_complete_trials": 2
+}
