@@ -1,0 +1,21 @@
+{
+  "status": "locked_for_DL_implementation",
+  "locked_on": "2026-12-11",
+  "TabM": {
+    "repository": "https://github.com/yandex-research/tabm",
+    "commit": "b53fd7cf2d9be2d66b918ca6cf66e0365e4ce11c",
+    "source_file": "vendor/tabm/tabm.py",
+    "source_sha256": "b0ae862ce54ea94e58a9868f9985ef8a49cd4ff11a63137169cda088bc0cb729",
+    "license": "Apache-2.0",
+    "architecture_variant": "tabm",
+    "dependency": "rtdl_num_embeddings==0.0.12"
+  },
+  "ResNet": {
+    "repository": "https://github.com/yandex-research/rtdl-revisiting-models",
+    "commit": "e3ed46cac38568785289d8fa16b8cfa585bde27e",
+    "source_file": "vendor/rtdl-revisiting-models/package/rtdl_revisiting_models.py",
+    "source_sha256": "54bd74b5be349233978d8f066aefd3397ddd8236f254eaaa2f18c2d314ce0132",
+    "license": "Apache-2.0",
+    "architecture_variant": "package.ResNet"
+  }
+}

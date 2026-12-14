@@ -1,0 +1,28 @@
+{
+  "version": "dataset-v2",
+  "stage": "hpo",
+  "fit_splits": [
+    "train"
+  ],
+  "sources": {
+    "v1/config/feature_sets.json": "7ec62d02261ea6ecc73d917ba9f224053c8020d23332fe6f4d68365e8208ba20",
+    "v1/src/pa2_preprocessing.py": "ddba984426768df1a28dd27aefca63d406573abe6d32ce347e5cc9686ad3d073",
+    "v1/data/F0_train.csv": "579c98122ba650b41889e3f3c0b65cb793b8e3c358947c457120b06fa1bd23b8",
+    "v1/data/F1_train.csv": "6442cc981b24cb21f2c0cd055b75772053277e632d1d910c3783615c71ee6c39",
+    "v1/data/F2_train.csv": "64a065f634b81847b605e6dbb8a861e25649abc359c91be8f6f3ec9a321335ba",
+    "branch/data/F5_train.csv": "59544dd396f2ad4b4a2eca0f015de61798da9b8e5680a9869fe340332dad84e6",
+    "v1/data/F0_dev.csv": "684c96d78c7776de0b2dcc16de9a3bd4d6927ba690925c7a9d81098c57572c4f",
+    "v1/data/F1_dev.csv": "66a69bfdcaf3b76cf1fae7fe2c62c2ea7baa2e2313c9cba171ca1f3c404d1336",
+    "v1/data/F2_dev.csv": "be62223890758f9df60a5677f61102aba69721c9f55547592c8f1755ad982099",
+    "branch/data/F5_dev.csv": "6dc1a7112784777c94cc10b86b20ee200cadd8af827cda61dfdab0be8028c08f",
+    "v1/data/F0_test.csv": "9aa79cfeba557dff3603b503b7c6e925bcf7bc67bcb3250d797fa6d89ab89fdc",
+    "v1/data/F1_test.csv": "b3f89995b916ab7fb9ca0e8278132b18011382447a2f7818826c42be870b3fef",
+    "v1/data/F2_test.csv": "78d64f85ca946156759bd98f1de5e73e0a00fa52d9c8d6a14c45f2b080ebb18d",
+    "branch/data/F5_test.csv": "265365a4fc8ba71880be9d9ecb3a4edb3760cf5c25917f9e063b536028ab01a9"
+  },
+  "inherited_values_match_v1": true,
+  "environment": {
+    "pandas": "3.0.1",
+    "sklearn": "1.8.0"
+  }
+}

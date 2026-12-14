@@ -1,0 +1,8 @@
+{
+  "model": "ANN-LSTM adapted weekly",
+  "adapter_file": "src/models.py",
+  "adapter_sha256": "e90aa190d4e576255a1048ebe322226e075b702e03e09861d58b7f783064a8bd",
+  "paper_doi": "10.1016/j.heliyon.2023.e15382",
+  "author_repository": "https://github.com/FatimaAlazazi/ANN-LSTM-model",
+  "architecture_note": "Paper layer stack reproduced with recurrent dropout and full sequence; DS317 changes weekly inputs, repeats static context, and selects final step for one final label"
+}

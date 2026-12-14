@@ -1,0 +1,113 @@
+{
+  "status": "locked_for_local_DL_HPO_after_technical_pilot",
+  "sampler": "Optuna TPESampler(seed=42, n_startup_trials=10), sequential",
+  "complete_trials_per_cell": 30,
+  "attempt_cap_per_cell": 40,
+  "first_trial": {
+    "method": "enqueue_fixed_default",
+    "counts_toward_complete_trial_budget": true,
+    "same_within_model_across_F_and_S": true,
+    "TabM": {"n_blocks": 2, "d_block": 128, "dropout": 0.1, "k": 8, "learning_rate": 0.001, "weight_decay": 0.0001},
+    "ResNet": {"n_blocks": 2, "d_block": 128, "dropout1": 0.1, "dropout2": 0.0, "learning_rate": 0.001, "weight_decay": 0.0001}
+  },
+  "fixed": {
+    "batch_size": 256,
+    "optimizer": "AdamW",
+    "activation": "ReLU",
+    "tabm_arch_type": "tabm",
+    "resnet_d_hidden_multiplier": 2.0,
+    "model_seed": 42,
+    "sampler_seed": 42
+  },
+  "TabM": {
+    "n_blocks": {
+      "type": "choice",
+      "values": [
+        2,
+        3
+      ]
+    },
+    "d_block": {
+      "type": "choice",
+      "values": [
+        64,
+        128,
+        256
+      ]
+    },
+    "dropout": {
+      "type": "choice",
+      "values": [
+        0.0,
+        0.1,
+        0.2,
+        0.3
+      ]
+    },
+    "k": {
+      "type": "choice",
+      "values": [
+        8,
+        16,
+        32
+      ]
+    },
+    "learning_rate": {
+      "type": "log_float",
+      "low": 0.0001,
+      "high": 0.003
+    },
+    "weight_decay": {
+      "type": "log_float",
+      "low": 1E-06,
+      "high": 0.01
+    }
+  },
+  "ResNet": {
+    "n_blocks": {
+      "type": "choice",
+      "values": [
+        2,
+        3,
+        4
+      ]
+    },
+    "d_block": {
+      "type": "choice",
+      "values": [
+        64,
+        128,
+        256
+      ]
+    },
+    "dropout1": {
+      "type": "choice",
+      "values": [
+        0.0,
+        0.1,
+        0.2,
+        0.3
+      ]
+    },
+    "dropout2": {
+      "type": "choice",
+      "values": [
+        0.0,
+        0.1,
+        0.2
+      ]
+    },
+    "learning_rate": {
+      "type": "log_float",
+      "low": 0.0001,
+      "high": 0.003
+    },
+    "weight_decay": {
+      "type": "log_float",
+      "low": 1E-06,
+      "high": 0.01
+    }
+  },
+  "locked_on": "2026-12-11",
+  "evidence": "results_pilot/early_stopping_analysis.json; results_pilot/corner_*"
+}

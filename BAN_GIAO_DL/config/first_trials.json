@@ -1,0 +1,17 @@
+{
+  "TabM": {
+    "n_blocks": 2,
+    "d_block": 128,
+    "dropout": 0.1,
+    "k": 8,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001
+  },
+  "ANN-LSTM": {
+    "lstm_hidden": 200,
+    "dropout": 0.5,
+    "batch_size": 100,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0
+  }
+}

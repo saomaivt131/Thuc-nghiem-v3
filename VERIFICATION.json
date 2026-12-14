@@ -1,0 +1,38 @@
+{
+  "architecture_review": "ARCH_V2 closer to author layer stack; adapted 4-week input and final-step loss",
+  "raw_rebuild": {
+    "passed": true,
+    "compared_csvs": 30,
+    "absolute_tolerance": 1e-12
+  },
+  "smoke_cpu": {
+    "models": 6,
+    "features": 6,
+    "conditions": 3,
+    "dev_cells": 108,
+    "test_cells": 108,
+    "trials_per_cell": 1,
+    "dl_max_epochs": 2,
+    "rows_per_split": 72,
+    "class_counts": [
+      12,
+      16,
+      20,
+      24
+    ],
+    "saved_model_replay_cells": 216
+  },
+  "smoke_cuda": {
+    "models": [
+      "TabM",
+      "ANN-LSTM"
+    ],
+    "feature": "F2_gomcum_phanvi",
+    "condition": "S2",
+    "dev_cells": 2,
+    "test_cells": 2,
+    "passed": true
+  },
+  "official_hpo_executed": false,
+  "official_results_exist": false
+}

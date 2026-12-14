@@ -1,0 +1,9 @@
+**/.venv*/
+**/__pycache__/
+*.pyc
+**/results/
+**/results_smoke/
+**/RUNNING.lock
+/dataset_V3/
+/FEATURES_F3_F4/
+/FEATURES_F5/

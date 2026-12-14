@@ -1,0 +1,26 @@
+{
+  "status": "verified_for_local_DL_GPU_execution",
+  "verified_on": "2026-12-11",
+  "python": "3.13.5",
+  "torch": "2.13.0+cu126",
+  "torchvision": "0.28.0+cu126",
+  "cuda_runtime": "12.6",
+  "optuna": "4.8.0",
+  "numpy": "2.4.3",
+  "pandas": "3.0.1",
+  "scipy": "1.17.1",
+  "scikit_learn": "1.8.0",
+  "joblib": "1.5.3",
+  "psutil": "7.2.2",
+  "rtdl_num_embeddings": "0.0.12 (local deps/)",
+  "gpu": "NVIDIA Quadro T2000",
+  "environment_path": "DL_SHARED/.venv313",
+  "verification": [
+    "CUDA available and GPU tensor arithmetic passed",
+    "pip check passed",
+    "12/12 GPU smoke cells passed",
+    "TabM and ResNet large/high-learning-rate three-epoch technical pilots passed"
+  ],
+  "scope": "TabM and Tabular ResNet DL branch on this computer",
+  "reproduction_note": "This local venv uses --system-site-packages; use requirements_py313.txt and the README setup steps for a fresh isolated environment on another computer."
+}

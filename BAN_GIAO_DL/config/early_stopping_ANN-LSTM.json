@@ -1,0 +1,13 @@
+{
+  "max_epochs": 100,
+  "min_epochs": 15,
+  "patience_epochs": 25,
+  "evaluation_frequency_epochs": 1,
+  "checkpoint_primary": "Dev Macro-F1 over four fixed labels",
+  "checkpoint_tie_break": [
+    "mean Dev recall Fail/Withdrawn",
+    "earlier epoch"
+  ],
+  "checkpoint_equal_tolerance": 1e-12,
+  "final_refit": "Fresh Train+Dev fit for exactly best_epoch from winning Dev trial; seed 42"
+}

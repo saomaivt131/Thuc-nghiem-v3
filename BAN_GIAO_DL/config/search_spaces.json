@@ -1,0 +1,80 @@
+{
+  "TabM": {
+    "n_blocks": {
+      "type": "choice",
+      "values": [
+        2,
+        3
+      ]
+    },
+    "d_block": {
+      "type": "choice",
+      "values": [
+        64,
+        128,
+        256
+      ]
+    },
+    "dropout": {
+      "type": "choice",
+      "values": [
+        0.0,
+        0.1,
+        0.2,
+        0.3
+      ]
+    },
+    "k": {
+      "type": "choice",
+      "values": [
+        8,
+        16,
+        32
+      ]
+    },
+    "learning_rate": {
+      "type": "log_float",
+      "low": 0.0001,
+      "high": 0.003
+    },
+    "weight_decay": {
+      "type": "log_float",
+      "low": 1e-06,
+      "high": 0.01
+    }
+  },
+  "ANN-LSTM": {
+    "lstm_hidden": {
+      "type": "choice",
+      "values": [
+        200
+      ]
+    },
+    "dropout": {
+      "type": "choice",
+      "values": [
+        0.5
+      ]
+    },
+    "batch_size": {
+      "type": "choice",
+      "values": [
+        64,
+        100,
+        128,
+        256
+      ]
+    },
+    "learning_rate": {
+      "type": "log_float",
+      "low": 0.0001,
+      "high": 0.003
+    },
+    "weight_decay": {
+      "type": "choice",
+      "values": [
+        0.0
+      ]
+    }
+  }
+}

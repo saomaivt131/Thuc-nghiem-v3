@@ -1,0 +1,50 @@
+{
+  "status": "architecture_fidelity_revision_before_new_HPO",
+  "model": "ANN-LSTM paper-layer-stack adapted to DS317 weekly input",
+  "feature_sets": ["F0", "F1", "F2"],
+  "imbalance_conditions": ["S0", "S1"],
+  "sequence_columns_in_order": ["clicks_week_1", "clicks_week_2", "clicks_week_3", "clicks_week_4"],
+  "static_columns": "all original columns in selected F except sequence columns; encoded static vector repeated at each timestep",
+  "output_labels": ["Pass", "Distinction", "Fail", "Withdrawn"],
+  "fixed_architecture": {
+    "input": "four ordered weekly steps, each containing that week's click plus the same static F vector",
+    "lstm_hidden": 200,
+    "return_sequences": true,
+    "recurrent_dropout": 0.2,
+    "dropout": 0.5,
+    "dense_width": 100,
+    "activation": "ReLU",
+    "dense_output_width": 4,
+    "output_semantics": "four logits at each step, select final step for one day-28 label",
+    "loss": "CrossEntropyLoss on logits, equivalent to categorical CE on softmax probabilities; S1 class weights"
+  },
+  "fixed_training": {
+    "optimizer": "Adam",
+    "gradient_clip_norm": 5.0,
+    "model_seed": 42,
+    "sampler": "Optuna TPESampler(seed=42,n_startup_trials=10), sequential",
+    "complete_trials_per_cell": 30,
+    "attempt_cap_per_cell": 40,
+    "max_epochs": 100,
+    "min_epochs": 15,
+    "patience_epochs": 25,
+    "evaluation_frequency_epochs": 1,
+    "checkpoint_metric": "Dev Macro-F1 over four fixed labels",
+    "checkpoint_tie_break": ["mean Dev recall Fail/Withdrawn", "earlier epoch"]
+  },
+  "first_trial": {
+    "method": "enqueue_fixed_default",
+    "counts_toward_30_complete": true,
+    "same_across_F_and_S": true,
+    "params": {"lstm_hidden": 200, "dropout": 0.5, "batch_size": 100, "learning_rate": 0.001, "weight_decay": 0.0}
+  },
+  "search_space": {
+    "lstm_hidden": {"type": "choice", "values": [200]},
+    "dropout": {"type": "choice", "values": [0.5]},
+    "batch_size": {"type": "choice", "values": [64, 100, 128, 256]},
+    "learning_rate": {"type": "log_float", "low": 0.0001, "high": 0.003},
+    "weight_decay": {"type": "choice", "values": [0.0]}
+  },
+  "trial_selection": "Within 0.001 of best Dev Macro-F1; then mean recall Fail/Withdrawn; then lower trial_id",
+  "fidelity_note": "Keras notebook used LSTM(200,return_sequences=True,recurrent_dropout=.2), Dropout(.5), Dense(100,ReLU), Dense(4,softmax), Adam. DS317 changes only the time unit, input width/content, final-step selection, preprocessing, split and objective; class weights for S1 are protocol adaptation."
+}

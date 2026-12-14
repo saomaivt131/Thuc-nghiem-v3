@@ -1,0 +1,36 @@
+{
+  "version": "DS317-experiment-v2",
+  "models": [
+    "LR",
+    "DT"
+  ],
+  "features": [
+    "F0",
+    "F1",
+    "F2_base",
+    "F2_gomcum",
+    "F2_phanvi",
+    "F2_gomcum_phanvi"
+  ],
+  "conditions": [
+    "S0",
+    "S1",
+    "S2"
+  ],
+  "trial_budget_complete": 30,
+  "trial_attempt_cap": 40,
+  "sampler_seed": 42,
+  "model_seed": 42,
+  "final_seeds": [
+    42
+  ],
+  "tpe_startup_trials": 10,
+  "tie_threshold_macro_f1": 0.001,
+  "S2": {
+    "sampling_strategy": "auto",
+    "k_neighbors": 5,
+    "random_state": 42
+  },
+  "selection": "Within 0.001 of best Macro-F1, then higher risk_recall_mean, then lower trial number",
+  "final_refit": "All cells; DL uses winning trial best_epoch; no Test early stopping"
+}
