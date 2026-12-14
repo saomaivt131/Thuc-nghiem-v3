@@ -76,8 +76,10 @@ Nộp lại **toàn bộ folder results/**, gồm cả hai summary và cấu hì
 
 ## Terminal gọn
 
-Các script `run_all.ps1`, `run_dev.ps1`, `run_final.ps1` gọi `run_compact.py`: mỗi ô có dòng tiến độ, mỗi trial có Macro-F1/accuracy/risk recall, epoch DL cập nhật trên một dòng khi terminal hỗ trợ, bảng tổng hợp chỉ in cuối lượt chạy. Toàn bộ đầu ra gốc lưu trong `results/terminal_logs/` (smoke: `results_smoke/terminal_logs/`); metric JSON, prediction CSV, model và log từng ô vẫn đầy đủ.
+Các script `run_all.ps1`, `run_dev.ps1`, `run_final.ps1` gọi `run_compact.py`: mỗi ô có dòng tiến độ, mỗi trial có Macro-F1/accuracy/risk recall kèm trial có Macro-F1 cao nhất hiện tại; không in epoch, bảng tổng hợp chỉ in cuối lượt chạy. Toàn bộ đầu ra gốc lưu trong `results/terminal_logs/` (smoke: `results_smoke/terminal_logs/`); metric JSON, prediction CSV, model và log từng ô vẫn đầy đủ.
 
 Chạy riêng TabM, ví dụ: `python -X utf8 -B run_compact.py --model TabM --stage all --smoke` (chỉ áp dụng gói DL). Launcher nhận cùng các tham số với `src/run.py`. Muốn xem đầu ra gốc chi tiết, gọi trực tiếp `src/run.py`.
 
 Thay đổi hiển thị này nằm ngoài `src/` và `config/`, nên không làm mất hiệu lực khóa cấu hình/kết quả trước đó. Có thể tiếp tục dùng thư mục output hiện tại. Nếu đang chạy, để lệnh hiện tại hoàn tất; lượt chạy kế tiếp bằng launcher/script mới sẽ hiển thị gọn.
+
+`Best` hiển thị trial có Macro-F1 cao nhất trong lịch sử đã hoàn thành, kể cả khi resume. Trial khóa cuối cùng vẫn chọn theo quy tắc ngưỡng 0,001 và risk recall của v1; mọi epoch được ghi trong log đầy đủ.

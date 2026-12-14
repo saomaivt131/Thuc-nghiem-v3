@@ -2,6 +2,7 @@
 from __future__ import annotations
 import argparse
 from collections import deque
+import csv
 import json
 from pathlib import Path
 import re
@@ -11,6 +12,24 @@ import sys
 import time
 
 ROOT = Path(__file__).resolve().parent
+
+def update_best(output, cell, record, cache):
+    """Report the highest completed Macro-F1, including trials from a resumed study."""
+    if cell not in cache:
+        candidates = []
+        _, name, feature, condition = cell
+        path = output/'dev'/name/feature/condition/'trials.csv'
+        if path.exists():
+            with path.open(encoding='utf-8-sig', newline='') as handle:
+                for row in csv.DictReader(handle):
+                    if row.get('state') == 'COMPLETE' and row.get('value'):
+                        candidates.append((float(row['value']), int(row['number'])))
+        cache[cell] = min(candidates, key=lambda x: (-x[0], x[1])) if candidates else None
+    candidate = (float(record['macro_f1']), int(record['trial']))
+    previous = cache[cell]
+    if previous is None or (-candidate[0], candidate[1]) < (-previous[0], previous[1]):
+        cache[cell] = candidate
+    return cache[cell]
 
 def main():
     parser = argparse.ArgumentParser(add_help=False)
@@ -41,24 +60,14 @@ def main():
                             text=True, encoding='utf-8', errors='replace', bufsize=1, **kwargs)
     tail = deque(maxlen=35)
     current = None
-    last_trial = None
+    best_by_cell = {}
     seen = {'DEV': set(), 'TEST': set()}
     rows = {'dev': [], 'test': []}
-    interactive = sys.stdout.isatty()
-    live = False
-
-    def clear():
-        nonlocal live
-        if live:
-            sys.stdout.write('\r' + ' '*115 + '\r')
-            sys.stdout.flush()
-            live = False
 
     def select(stage, name, feature, condition):
         nonlocal current
         key = (name, feature, condition)
         if current != (stage, *key):
-            clear()
             seen[stage].add(key)
             current = (stage, *key)
             print(f'[{stage} {len(seen[stage]):02d}/{total:02d}] {name} | {feature} | {condition}', flush=True)
@@ -73,7 +82,6 @@ def main():
                 m = re.match(r'HPO ([^/]+)/([^/]+)/([^ ]+) trial=(\d+) ', stripped)
                 if m:
                     select('DEV', m[1], m[2], m[3])
-                    last_trial = int(m[4])
                     continue
                 m = re.match(r'RETRAIN ([^/]+)/([^/]+)/([^:]+): fit_rows=(\d+)', stripped)
                 if m:
@@ -86,10 +94,7 @@ def main():
                     print('  Done previously; verified and skipped', flush=True)
                     continue
                 if re.match(r'.+ epoch=\d+/\d+ loss=', stripped):
-                    if interactive:
-                        sys.stdout.write('\r  '+stripped[:108].ljust(110))
-                        sys.stdout.flush()
-                        live = True
+                    # Epoch details are already written to the full terminal log.
                     continue
                 if stripped.startswith('{'):
                     try:
@@ -98,11 +103,11 @@ def main():
                         continue
                     if 'macro_f1' not in record:
                         continue
-                    clear()
                     values = f'F1={record["macro_f1"]:.4f} | Acc={record["accuracy"]:.4f} | RiskRecall={record["risk_recall_mean"]:.4f}'
                     if 'trial' in record:
-                        budget = 1 if opts.smoke else config['trial_budget_complete']
-                        print(f'  Trial {int(record["trial"])+1:02d} (target {budget} complete) | {values}', flush=True)
+                        best_value, best_number = update_best(output, current, record, best_by_cell)
+                        print(f'  Trial {int(record["trial"]):02d} finished | {values} | '
+                              f'Best: trial {best_number:02d}, F1={best_value:.4f}', flush=True)
                     elif record.get('stage') in rows:
                         stage = record['stage']
                         print(f'  {stage.upper()} saved | {values}\n', flush=True)
@@ -110,7 +115,6 @@ def main():
                             rows[stage].append((*current[1:], record['macro_f1'], record['accuracy'], record['risk_recall_mean']))
             result = proc.wait()
     except KeyboardInterrupt:
-        clear()
         try:
             proc.send_signal(signal.CTRL_BREAK_EVENT if sys.platform=='win32' else signal.SIGINT)
             proc.wait(timeout=10)
@@ -118,8 +122,6 @@ def main():
             proc.terminate()
         print(f'Interrupted. Full log: {log_path}', flush=True)
         return 130
-    finally:
-        clear()
     if result:
         print('\nRun failed. Last output:', flush=True)
         print('\n'.join(tail), flush=True)
