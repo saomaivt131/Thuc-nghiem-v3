@@ -53,8 +53,8 @@ Kiểm tra với cùng đường dẫn: `src/check.py --train-dev <folder> --ret
 Chạy một ô hoặc tiếp tục sau gián đoạn:
 
 ```powershell
-& $py -X utf8 -B src/run.py --stage dev --model "TabM" --feature F2_gomcum --condition S2
-& $py -X utf8 -B src/run.py --stage final --model "TabM" --feature F2_gomcum --condition S2
+& $py -X utf8 -B run_compact.py --stage dev --model "TabM" --feature F2_gomcum --condition S2
+& $py -X utf8 -B run_compact.py --stage final --model "TabM" --feature F2_gomcum --condition S2
 ```
 
 Chạy lại cùng lệnh sẽ resume study và sampler; ô khóa/hoàn thành hợp lệ được bỏ qua. Không đổi code, config, môi trường hay dữ liệu giữa chừng: muốn đổi, dùng output mới. Một ô chỉ cho phép một process. Nếu máy tắt đột ngột, kiểm tra process cũ đã dừng trước khi xóa `RUNNING.lock` của đúng ô rồi resume. Không chạy đồng thời nhiều lệnh cùng output root vì summary là bảng tổng hợp dùng chung. Với DL dùng `--device cpu` hoặc `--device cuda` nếu cần; mặc định tự chọn GPU khi có.
@@ -72,3 +72,12 @@ Chạy lại cùng lệnh sẽ resume study và sampler; ô khóa/hoàn thành h
 Hai vòng có `summary_dev.csv` và `summary_test.csv`. Metric: Macro-F1, Macro-Recall, Macro-Precision, accuracy, MCC, precision/recall/F1/support từng lớp và trung bình recall Fail/Withdrawn. Dự đoán có khóa lượt học; model có xác suất thì lưu xác suất theo thứ tự nhãn; LSVC lưu decision scores. Terminal in tham số trial, metric trial/ô, epoch DL và bảng tổng hợp; log được lưu cùng ô.
 
 Nộp lại **toàn bộ folder results/**, gồm cả hai summary và cấu hình/model của từng ô. Không nộp `.venv/` hoặc `results_smoke/` như kết quả chính. Không dùng best_params/checkpoint v1 cho vòng final v2.
+
+
+## Terminal gọn
+
+Các script `run_all.ps1`, `run_dev.ps1`, `run_final.ps1` gọi `run_compact.py`: mỗi ô có dòng tiến độ, mỗi trial có Macro-F1/accuracy/risk recall, epoch DL cập nhật trên một dòng khi terminal hỗ trợ, bảng tổng hợp chỉ in cuối lượt chạy. Toàn bộ đầu ra gốc lưu trong `results/terminal_logs/` (smoke: `results_smoke/terminal_logs/`); metric JSON, prediction CSV, model và log từng ô vẫn đầy đủ.
+
+Chạy riêng TabM, ví dụ: `python -X utf8 -B run_compact.py --model TabM --stage all --smoke` (chỉ áp dụng gói DL). Launcher nhận cùng các tham số với `src/run.py`. Muốn xem đầu ra gốc chi tiết, gọi trực tiếp `src/run.py`.
+
+Thay đổi hiển thị này nằm ngoài `src/` và `config/`, nên không làm mất hiệu lực khóa cấu hình/kết quả trước đó. Có thể tiếp tục dùng thư mục output hiện tại. Nếu đang chạy, để lệnh hiện tại hoàn tất; lượt chạy kế tiếp bằng launcher/script mới sẽ hiển thị gọn.

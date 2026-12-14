@@ -6,7 +6,7 @@ param(
     [switch]$Smoke
 )
 $ErrorActionPreference = "Stop"
-$runArgs = @("-X", "utf8", "-B", (Join-Path $PSScriptRoot "src/run.py"), "--stage", "dev", "--train-dev", $TrainDev, "--retrain-test", $RetrainTest)
+$runArgs = @("-X", "utf8", "-B", (Join-Path $PSScriptRoot "run_compact.py"), "--stage", "dev", "--train-dev", $TrainDev, "--retrain-test", $RetrainTest)
 if ($Output) { $runArgs += @("--output", $Output) }
 if ($Smoke) { $runArgs += "--smoke" }
 & $Python @runArgs
